@@ -59,4 +59,42 @@ document.getElementById('btn-read-notifs').addEventListener('click', () => {
 
 document.getElementById('btn-logout').addEventListener('click', () => AppCore.logout('login.html'));
 
+const adminPostForm = document.getElementById('admin-post-form');
+if (adminPostForm) {
+  adminPostForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const caption = document.getElementById('admin-post-caption').value.trim();
+    const filesInput = document.getElementById('admin-post-photos');
+    const files = filesInput && filesInput.files ? [...filesInput.files] : [];
+    if (files.length > 10) {
+      AppCore.showToast('Maksimal 10 foto dalam satu postingan.');
+      return;
+    }
+    const adminUser = AppCore.requireSession('admin', 'login.html');
+    if (!adminUser) return;
+
+    const fd = new FormData();
+    fd.append('action', 'create');
+    fd.append('author_role', 'admin');
+    fd.append('author_id', adminUser.id);
+    fd.append('author_name', adminUser.name);
+    fd.append('house_label', 'Pengurus RT');
+    fd.append('caption', caption);
+    files.forEach(f => fd.append('photos[]', f));
+
+    try {
+      const res = await fetch('../../shared/api/posts.php', { method: 'POST', body: fd });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        AppCore.showToast(data.message || 'Gagal menerbitkan postingan.');
+        return;
+      }
+      adminPostForm.reset();
+      AppCore.showToast(data.message || 'Postingan berhasil diterbitkan.');
+    } catch {
+      AppCore.showToast('Gagal terhubung ke server.');
+    }
+  });
+}
+
 init();

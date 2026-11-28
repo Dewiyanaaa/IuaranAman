@@ -18,29 +18,74 @@ function renderReport() {
   const period = document.getElementById('filter-period').value;
   const cash = AppCore.getCashSummary(db);
 
-  const monthIncome = db.bills.filter(b => b.period === period && b.status === 'Lunas').reduce((s, b) => s + b.amount, 0);
+  const paidBills = db.bills.filter(b => b.period === period && b.status === 'Lunas');
+  const monthIncome = paidBills.reduce((s, b) => s + b.amount, 0);
   const monthExpenses = db.expenses.filter(e => e.period === period);
   const monthExpenseTotal = monthExpenses.reduce((s, e) => s + e.amount, 0);
+  const uangSisa = monthIncome - monthExpenseTotal;
 
   document.getElementById('lap-income').textContent = AppCore.formatRp(monthIncome);
   document.getElementById('lap-expense').textContent = AppCore.formatRp(monthExpenseTotal);
-  document.getElementById('lap-balance').textContent = AppCore.formatRp(cash.currentBalance);
+  document.getElementById('lap-balance').textContent = AppCore.formatRp(uangSisa);
   document.getElementById('lap-initial').textContent = AppCore.formatRp(cash.initialBalance);
 
   const expEl = document.getElementById('expense-list');
-  if (monthExpenses.length === 0) {
-    expEl.innerHTML = '<p class="text-muted">Belum ada catatan pengeluaran pada periode ini.</p>';
+  const rows = [
+    ...paidBills.map(b => {
+      const h = db.houses.find(x => x.id === b.houseId);
+      return {
+        date: `${period}-01`,
+        desc: `Iuran Warga (${h ? `Blok ${h.block}-${h.number}` : b.houseId})`,
+        cat: 'Pemasukan',
+        inAmt: b.amount,
+        outAmt: 0
+      };
+    }),
+    ...monthExpenses.map(e => ({
+      date: e.date || `${period}-28`,
+      desc: e.description || e.category,
+      cat: e.category,
+      inAmt: 0,
+      outAmt: e.amount
+    }))
+  ].sort((a, b) => a.date.localeCompare(b.date));
+
+  if (rows.length === 0) {
+    expEl.innerHTML = '<p class="text-muted">Belum ada transaksi pemasukan atau pengeluaran pada periode ini.</p>';
   } else {
-    expEl.innerHTML = monthExpenses.map(e => `
-      <div class="expense-card">
-        <img class="expense-photo" src="${e.photo || AppCore.getPlaceholderPhoto(e.category)}" onerror="this.onerror=null;this.src=AppCore.getPlaceholderPhoto('Nurmita Mas 2 dan 3')" alt="${e.category}" />
-        <div class="expense-body">
-          <div class="expense-cat">${e.category} • ${e.date}</div>
-          <div class="expense-amount">${AppCore.formatRp(e.amount)}</div>
-          <div class="text-muted text-sm">${e.description}</div>
-        </div>
+    expEl.innerHTML = `
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Tanggal</th>
+              <th>Keterangan</th>
+              <th>Kategori</th>
+              <th>Pemasukan</th>
+              <th>Terpakai</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map(r => `
+              <tr>
+                <td>${r.date}</td>
+                <td>${r.desc}</td>
+                <td>${r.cat}</td>
+                <td class="text-success">${r.inAmt > 0 ? AppCore.formatRp(r.inAmt) : '-'}</td>
+                <td class="text-danger">${r.outAmt > 0 ? AppCore.formatRp(r.outAmt) : '-'}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+          <tfoot>
+            <tr>
+              <th colspan="3">Total Periode ${period} (Uang Sisa: ${AppCore.formatRp(uangSisa)})</th>
+              <th class="text-success">${AppCore.formatRp(monthIncome)}</th>
+              <th class="text-danger">${AppCore.formatRp(monthExpenseTotal)}</th>
+            </tr>
+          </tfoot>
+        </table>
       </div>
-    `).join('');
+    `;
   }
 
   const comments = db.reportComments.filter(c => c.period === period);

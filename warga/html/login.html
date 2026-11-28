@@ -45,33 +45,21 @@
       </form>
 
       <form id="register-form" class="form-stack hidden">
-        <div class="form-row">
-          <div class="form-group">
-            <label for="reg-block">Blok</label>
-            <input type="text" id="reg-block" placeholder="A" required />
-          </div>
-          <div class="form-group">
-            <label for="reg-number">No. Rumah</label>
-            <input type="text" id="reg-number" placeholder="12" required />
-          </div>
+        <div class="form-group">
+          <label for="reg-name">Nama Lengkap</label>
+          <input type="text" id="reg-name" placeholder="Nama lengkap warga" required />
         </div>
         <div class="form-group">
-          <label for="reg-name">Nama Kepala Keluarga</label>
-          <input type="text" id="reg-name" placeholder="Nama lengkap" required />
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="reg-username">Username</label>
-            <input type="text" id="reg-username" placeholder="username" required />
-          </div>
-          <div class="form-group">
-            <label for="reg-password">Password</label>
-            <input type="password" id="reg-password" placeholder="Minimal 6 karakter" required />
-          </div>
+          <label for="reg-house">Nomor Rumah / Blok</label>
+          <input type="text" id="reg-house" placeholder="Contoh: A-12" required />
         </div>
         <div class="form-group">
-          <label for="reg-phone">Nomor WhatsApp (628...)</label>
-          <input type="text" id="reg-phone" placeholder="6281234567890" required />
+          <label for="reg-phone">Nomor WhatsApp</label>
+          <input type="tel" id="reg-phone" placeholder="081234567890 atau 6281234567890" required />
+        </div>
+        <div class="form-group">
+          <label for="reg-password">Kata Sandi</label>
+          <input type="password" id="reg-password" placeholder="Minimal 6 karakter" required />
         </div>
         <div id="reg-error" class="alert alert-danger hidden"></div>
         <button type="submit" class="btn btn-primary btn-block">Daftar Akun Baru</button>

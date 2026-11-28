@@ -39,7 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const registerForm = document.getElementById('register-form');
   if (registerForm) {
-    registerForm.addEventListener('submit', (e) => {
+    registerForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const errEl = document.getElementById('reg-error');
       if (errEl) errEl.classList.add('hidden');
@@ -52,14 +52,39 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
       try {
+        const nameVal = document.getElementById('reg-name').value.trim();
+        const houseRaw = document.getElementById('reg-house').value.trim();
+        const phoneVal = document.getElementById('reg-phone').value.trim();
+        const parts = houseRaw.split(/[-/\s]+/).filter(Boolean);
+        const block = (parts[0] || houseRaw || 'A').toUpperCase();
+        const number = parts[1] || '01';
+        const autoUsername = nameVal.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 12) + number;
+
         const { reg, adminWaNumber } = AppCore.registerWarga({
-          block: document.getElementById('reg-block').value,
-          number: document.getElementById('reg-number').value,
-          name: document.getElementById('reg-name').value,
-          username: document.getElementById('reg-username').value,
+          block,
+          number,
+          name: nameVal,
+          username: autoUsername,
           password,
-          phone: document.getElementById('reg-phone').value
+          phone: phoneVal
         });
+
+        try {
+          await fetch('../../shared/api/accounts.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({
+              name: nameVal,
+              house_label: houseRaw,
+              phone: phoneVal,
+              username: reg.username,
+              password
+            })
+          });
+        } catch {
+          // Abaikan jika offline
+        }
+
         const msg = `Halo Admin Nurmita Mas 2 dan 3, saya warga baru ingin konfirmasi aktivasi akun:\n- Nama: ${reg.name}\n- Rumah: Blok ${reg.block}-${reg.number}\n- Username: ${reg.username}\n- No. WA: ${reg.phone}\nMohon di-ACC. Terima kasih.`;
         const waBtn = document.getElementById('btn-wa-admin');
         if (waBtn) waBtn.href = `https://wa.me/${adminWaNumber}?text=${encodeURIComponent(msg)}`;

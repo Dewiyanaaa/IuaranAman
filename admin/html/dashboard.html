@@ -1,9 +1,9 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dashboard Admin â€” IuranAman</title>
+  <title>Dashboard Admin - IuranAman</title>
   <link rel="stylesheet" href="../../shared/css/tema-biru.css" />
   <link rel="stylesheet" href="../css/dashboard.css" />
 </head>
@@ -78,6 +78,28 @@
         <a href="tagihan.html" class="btn btn-soft btn-sm">Lihat Semua Tagihan</a>
       </div>
       <div id="dash-notif-feed"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h3>Buat Postingan Kegiatan (Tampil di Beranda Warga)</h3>
+          <p class="text-muted text-sm">Unggah 4-5 foto hingga maksimal 10 foto per postingan.</p>
+        </div>
+      </div>
+      <form id="admin-post-form" class="form-stack">
+        <div class="form-group">
+          <label for="admin-post-caption">Keterangan Kegiatan</label>
+          <textarea id="admin-post-caption" rows="2" placeholder="Tulis kabar kegiatan atau kondisi lingkungan..." required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="admin-post-photos">Pilih Foto (Opsional, maksimal 10 foto)</label>
+          <input type="file" id="admin-post-photos" accept="image/*" multiple />
+        </div>
+        <div>
+          <button type="submit" class="btn btn-primary btn-sm">Terbitkan Postingan</button>
+        </div>
+      </form>
     </section>
   </main>
 

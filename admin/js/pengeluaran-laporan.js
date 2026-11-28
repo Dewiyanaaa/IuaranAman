@@ -33,20 +33,68 @@ async function renderAll() {
   document.getElementById('kpi-expense').textContent = AppCore.formatRp(cash.totalExpense);
   document.getElementById('kpi-balance').textContent = AppCore.formatRp(cash.currentBalance + sqliteIncome);
 
+  const paidBills = db.bills.filter(b => b.period === period && b.status === 'Lunas');
+  const monthIncome = paidBills.reduce((s, b) => s + b.amount, 0) + sqliteIncome;
   const exps = db.expenses.filter(e => e.period === period);
+  const monthExpenseTotal = exps.reduce((s, e) => s + e.amount, 0);
+  const uangSisa = monthIncome - monthExpenseTotal;
+
   const expEl = document.getElementById('admin-expense-list');
-  expEl.innerHTML = exps.length === 0
-    ? '<p class="text-muted text-sm">Belum ada pengeluaran pada periode ini.</p>'
-    : exps.map(e => `
-      <div class="expense-card">
-        <img class="expense-photo" src="${e.photo || AppCore.getPlaceholderPhoto(e.category)}" onerror="this.onerror=null;this.src=AppCore.getPlaceholderPhoto('Nurmita Mas 2 dan 3')" alt="${e.category}" />
-        <div class="expense-body">
-          <div class="text-primary text-sm"><strong>${e.category}</strong> • ${e.date}</div>
-          <div style="font-size:1.1rem;font-weight:800;margin:0.2rem 0;">${AppCore.formatRp(e.amount)}</div>
-          <div class="text-muted text-sm">${e.description}</div>
-        </div>
+  const rows = [
+    ...paidBills.map(b => {
+      const h = db.houses.find(x => x.id === b.houseId);
+      return {
+        date: `${period}-01`,
+        desc: `Iuran Warga (${h ? `Blok ${h.block}-${h.number}` : b.houseId})`,
+        cat: 'Pemasukan',
+        inAmt: b.amount,
+        outAmt: 0
+      };
+    }),
+    ...exps.map(e => ({
+      date: e.date || `${period}-28`,
+      desc: e.description || e.category,
+      cat: e.category,
+      inAmt: 0,
+      outAmt: e.amount
+    }))
+  ].sort((a, b) => a.date.localeCompare(b.date));
+
+  expEl.innerHTML = rows.length === 0
+    ? '<p class="text-muted text-sm">Belum ada transaksi pemasukan atau pengeluaran pada periode ini.</p>'
+    : `
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Tanggal</th>
+              <th>Keterangan</th>
+              <th>Kategori</th>
+              <th>Pemasukan</th>
+              <th>Terpakai</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map(r => `
+              <tr>
+                <td>${r.date}</td>
+                <td>${r.desc}</td>
+                <td>${r.cat}</td>
+                <td class="text-success">${r.inAmt > 0 ? AppCore.formatRp(r.inAmt) : '-'}</td>
+                <td class="text-danger">${r.outAmt > 0 ? AppCore.formatRp(r.outAmt) : '-'}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+          <tfoot>
+            <tr>
+              <th colspan="3">Total Periode ${period} (Uang Sisa: ${AppCore.formatRp(uangSisa)})</th>
+              <th class="text-success">${AppCore.formatRp(monthIncome)}</th>
+              <th class="text-danger">${AppCore.formatRp(monthExpenseTotal)}</th>
+            </tr>
+          </tfoot>
+        </table>
       </div>
-    `).join('');
+    `;
 
   const comments = db.reportComments.filter(c => c.period === period);
   const cmtEl = document.getElementById('admin-comments-list');

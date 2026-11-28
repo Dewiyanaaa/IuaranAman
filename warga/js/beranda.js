@@ -16,6 +16,7 @@ function init() {
   renderAnnouncements();
   renderBills();
   renderNotifications();
+  loadPostsFeed();
 }
 
 function renderAnnouncements() {
@@ -227,5 +228,92 @@ document.getElementById('btn-read-notifs').addEventListener('click', () => {
 });
 
 document.getElementById('btn-logout').addEventListener('click', () => AppCore.logout('login.html'));
+
+async function loadPostsFeed() {
+  const feedEl = document.getElementById('posts-feed');
+  if (!feedEl) return;
+  try {
+    const res = await fetch(`../../shared/api/posts.php?user_id=${encodeURIComponent(currentUser.id)}`, {
+      headers: { 'Accept': 'application/json' }
+    });
+    if (!res.ok) {
+      feedEl.innerHTML = '<p class="text-muted text-sm">Belum ada postingan kegiatan.</p>';
+      return;
+    }
+    const data = await res.json();
+    const items = Array.isArray(data.items) ? data.items : [];
+    if (items.length === 0) {
+      feedEl.innerHTML = '<p class="text-muted text-sm">Belum ada postingan kegiatan.</p>';
+      return;
+    }
+    feedEl.innerHTML = items.map(p => `
+      <div style="border:1px solid var(--border);border-radius:10px;padding:1rem;background:#fff;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+          <strong>${p.author_name}${p.house_label ? ` (${p.house_label})` : ''}</strong>
+          <span class="text-muted text-sm">${new Date(p.created_at).toLocaleString('id-ID')}</span>
+        </div>
+        <p class="text-sm mt-1">${p.caption}</p>
+        ${Array.isArray(p.photos) && p.photos.length > 0 ? `
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:0.5rem;margin-top:0.75rem;">
+            ${p.photos.map(src => `<img src="${src}" alt="Foto kegiatan" style="width:100%;height:120px;object-fit:cover;border-radius:8px;border:1px solid var(--border);" />`).join('')}
+          </div>
+        ` : ''}
+        <div style="display:flex;align-items:center;gap:0.75rem;margin-top:0.75rem;padding-top:0.65rem;border-top:1px solid var(--border);">
+          <button type="button" class="btn btn-sm ${p.liked_by_me ? 'btn-primary' : 'btn-soft'}" onclick="togglePostLike('${p.id}')">
+            ${p.liked_by_me ? 'Disukai' : 'Suka'} (${p.likes_count || 0})
+          </button>
+          <span class="text-muted text-sm">${(p.comments || []).length} Komentar</span>
+        </div>
+        <div class="mt-1" style="display:flex;flex-direction:column;gap:0.4rem;">
+          ${(p.comments || []).map(c => `
+            <div style="background:var(--soft-blue);padding:0.45rem 0.65rem;border-radius:8px;font-size:0.85rem;">
+              <strong>${c.author_name}:</strong> ${c.comment}
+            </div>
+          `).join('')}
+          <div style="display:flex;gap:0.5rem;margin-top:0.25rem;">
+            <input type="text" id="post-cmt-${p.id}" class="input-sm" style="flex:1;" placeholder="Tulis komentar..." />
+            <button type="button" class="btn btn-primary btn-sm" onclick="submitPostComment('${p.id}')">Kirim</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  } catch {
+    feedEl.innerHTML = '<p class="text-muted text-sm">Belum ada postingan kegiatan.</p>';
+  }
+}
+
+window.togglePostLike = async (postId) => {
+  try {
+    const res = await fetch('../../shared/api/posts.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ action: 'like', post_id: postId, user_id: currentUser.id })
+    });
+    if (res.ok) loadPostsFeed();
+  } catch {
+    // Abaikan jika offline
+  }
+};
+
+window.submitPostComment = async (postId) => {
+  const input = document.getElementById('post-cmt-' + postId);
+  if (!input || !input.value.trim()) return;
+  try {
+    const res = await fetch('../../shared/api/posts.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        action: 'comment',
+        post_id: postId,
+        user_id: currentUser.id,
+        author_name: currentUser.name,
+        comment: input.value.trim()
+      })
+    });
+    if (res.ok) loadPostsFeed();
+  } catch {
+    // Abaikan jika offline
+  }
+};
 
 init();
