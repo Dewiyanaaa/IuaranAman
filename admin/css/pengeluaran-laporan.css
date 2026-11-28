@@ -1,0 +1,7 @@
+.action-group { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.expense-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+@media (min-width: 640px) { .expense-grid { grid-template-columns: repeat(2, 1fr); } }
+.expense-card { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: #fff; }
+.expense-photo { width: 100%; height: 150px; object-fit: cover; display: block; }
+.expense-body { padding: 0.9rem; }
+.comment-box { padding: 0.85rem; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 0.75rem; }

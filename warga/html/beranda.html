@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beranda Warga — IuranAman</title>
+  <link rel="stylesheet" href="../../shared/css/tema-biru.css" />
+  <link rel="stylesheet" href="../css/beranda.css" />
+</head>
+
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="beranda.html" class="brand">
+        <span class="brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          </svg>
+        </span>
+        <div>
+          <div class="brand-title">IuranAman</div>
+          <div id="nav-house" class="brand-sub">Portal Warga</div>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="beranda.html" class="nav-link active">Beranda</a>
+        <a href="riwayat.html" class="nav-link">Riwayat</a>
+        <a href="laporan.html" class="nav-link">Laporan</a>
+        <a href="komplain.html" class="nav-link">Komplain</a>
+        <a href="bantuan.html" class="nav-link">Bantuan</a>
+        <button id="btn-notif" class="icon-btn" title="Notifikasi">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+            <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+          </svg>
+          <span id="notif-badge" class="badge-dot hidden">0</span>
+        </button>
+        <button id="btn-logout" class="btn btn-outline-light btn-sm">Keluar</button>
+      </nav>
+    </div>
+  </header>
+
+  <div id="notif-drawer" class="notif-drawer hidden">
+    <div class="notif-header">
+      <strong>Notifikasi</strong>
+      <button id="btn-read-notifs" class="btn-link">Tandai semua dibaca</button>
+    </div>
+    <div id="notif-list" class="notif-list"></div>
+  </div>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h2>Tagihan Iuran Keamanan</h2>
+        <p id="warga-house-info" class="text-muted">Memuat unit rumah...</p>
+      </div>
+      <div class="fee-pill">Iuran Standar: <strong>Rp35.000/bulan</strong></div>
+    </div>
+
+    <!-- Pengumuman -->
+    <section id="warga-announcements" class="mb-1"></section>
+
+    <!-- Active QRIS Card -->
+    <section id="warga-qr-section" class="card qr-card hidden">
+      <div class="qr-header">
+        <div>
+          <span class="badge badge-warning">Menunggu Pembayaran QRIS</span>
+          <h3 id="qr-order-id" class="mt-1">ORD-...</h3>
+        </div>
+        <div class="countdown-box">
+          <span class="countdown-label">Sisa Waktu</span>
+          <span id="qr-countdown" class="countdown-time">15:00</span>
+        </div>
+      </div>
+
+      <div class="qr-body">
+        <div id="qr-svg-box" class="qr-image-wrap"></div>
+        <div class="qr-info">
+          <div class="qr-amount-label">Total Nominal Pas</div>
+          <div id="qr-amount" class="qr-amount">Rp35.000</div>
+          <p class="text-muted text-sm">
+            1 QR berlaku untuk 1 transaksi ini saja. Status otomatis berubah menjadi <strong>Lunas</strong> setelah
+            pembayaran terverifikasi.
+          </p>
+          <div class="sandbox-box">
+            <div class="sandbox-title">Mode Simulasi Webhook</div>
+            <div class="sandbox-actions">
+              <button id="btn-sim-pay" class="btn btn-primary btn-sm">Kirim Webhook Bayar Sukses</button>
+              <button id="btn-sim-dup" class="btn btn-soft btn-sm">Uji Webhook Duplikat</button>
+              <button id="btn-sim-expire" class="btn btn-outline-danger btn-sm">Simulasikan Kedaluwarsa</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h3>Tagihan Belum Lunas</h3>
+          <p class="text-muted text-sm">Centang 1 atau beberapa bulan sekaligus untuk bayar rapel dalam 1 QRIS.</p>
+        </div>
+        <button id="btn-pay-selected" class="btn btn-primary hidden">
+          Bayar via QRIS (<span id="selected-count">0</span>)
+        </button>
+      </div>
+      <div id="warga-bills-list" class="bills-list"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="../../shared/js/app-core.js"></script>
+  <script src="../js/beranda.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,132 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pengeluaran & Laporan â€” IuranAman</title>
+  <link rel="stylesheet" href="../../shared/css/tema-biru.css" />
+  <link rel="stylesheet" href="../css/pengeluaran-laporan.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="dashboard.html" class="brand">
+        <span class="brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </span>
+        <div>
+          <div class="brand-title">IuranAman Admin</div>
+          <div class="brand-sub">Nurmita Mas 2 dan 3</div>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="tagihan.html" class="nav-link">Tagihan</a>
+        <a href="rumah-warga.html" class="nav-link">Rumah</a>
+        <a href="pengingat.html" class="nav-link">Pengingat</a>
+        <a href="pengeluaran-laporan.html" class="nav-link active">Laporan</a>
+        <a href="komplain.html" class="nav-link">Komplain</a>
+        <a href="pengumuman.html" class="nav-link">Pengumuman</a>
+        <button id="btn-logout" class="btn btn-outline-light btn-sm">Keluar</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h2>Pengeluaran & Laporan Keuangan</h2>
+        <p class="text-muted">Atur saldo awal kas, catat pengeluaran + foto bukti, dan ekspor laporan</p>
+      </div>
+      <div class="action-group">
+        <select id="rep-period" class="input-sm"></select>
+        <button id="btn-export-csv" class="btn btn-soft btn-sm">Ekspor CSV</button>
+        <button onclick="window.print()" class="btn btn-soft btn-sm">Cetak PDF</button>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Saldo Awal Kas</div>
+        <div id="kpi-initial" class="kpi-value">Rp0</div>
+        <button id="btn-edit-initial" class="btn-link mt-1">Ubah Saldo Awal</button>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Total Pemasukan</div>
+        <div id="kpi-income" class="kpi-value text-success">Rp0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Total Pengeluaran</div>
+        <div id="kpi-expense" class="kpi-value text-danger">Rp0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Saldo Kas Akhir</div>
+        <div id="kpi-balance" class="kpi-value text-primary">Rp0</div>
+      </div>
+    </div>
+
+    <section class="card">
+      <div class="card-header">
+        <h3>Catat Pengeluaran Bulanan (+ Foto Bukti)</h3>
+      </div>
+      <form id="form-expense" class="form-stack">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="exp-cat">Kategori</label>
+            <input type="text" id="exp-cat" placeholder="Gaji Satpam / Perbaikan Jalan" required />
+          </div>
+          <div class="form-group">
+            <label for="exp-amount">Nominal (Rp)</label>
+            <input type="number" id="exp-amount" min="1000" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="exp-desc">Keterangan</label>
+            <input type="text" id="exp-desc" placeholder="Rincian pengeluaran..." required />
+          </div>
+          <div class="form-group">
+            <label for="exp-photo">Upload Foto Bukti (Opsional)</label>
+            <input type="file" id="exp-photo" accept="image/*" />
+          </div>
+        </div>
+        <div>
+          <button type="submit" class="btn btn-primary btn-sm">+ Simpan Pengeluaran</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h3 class="mb-1">Rincian Pengeluaran Periode Terpilih</h3>
+      <div id="admin-expense-list" class="expense-grid"></div>
+    </section>
+
+    <section class="card">
+      <h3 class="mb-1">Komentar Warga pada Laporan</h3>
+      <div id="admin-comments-list"></div>
+    </section>
+
+    <section class="card">
+      <h3 class="mb-1">Laporan Tahunan (Rekap 12+ Bulan)</h3>
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Periode</th>
+              <th>Pemasukan Iuran</th>
+              <th>Pengeluaran</th>
+              <th>Selisih Bulan</th>
+            </tr>
+          </thead>
+          <tbody id="annual-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="../../shared/js/app-core.js"></script>
+  <script src="../js/pengeluaran-laporan.js"></script>
+</body>
+</html>

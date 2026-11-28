@@ -1,0 +1,71 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pengumuman Lingkungan â€” IuranAman</title>
+  <link rel="stylesheet" href="../../shared/css/tema-biru.css" />
+  <link rel="stylesheet" href="../css/pengumuman.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="dashboard.html" class="brand">
+        <span class="brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </span>
+        <div>
+          <div class="brand-title">IuranAman Admin</div>
+          <div class="brand-sub">Nurmita Mas 2 dan 3</div>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="tagihan.html" class="nav-link">Tagihan</a>
+        <a href="rumah-warga.html" class="nav-link">Rumah</a>
+        <a href="pengingat.html" class="nav-link">Pengingat</a>
+        <a href="pengeluaran-laporan.html" class="nav-link">Laporan</a>
+        <a href="komplain.html" class="nav-link">Komplain</a>
+        <a href="pengumuman.html" class="nav-link active">Pengumuman</a>
+        <button id="btn-logout" class="btn btn-outline-light btn-sm">Keluar</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h2>Pengumuman Lingkungan</h2>
+        <p class="text-muted">Informasi penting yang tampil di Beranda Warga</p>
+      </div>
+    </div>
+
+    <section class="card">
+      <h3 class="mb-1">Buat Pengumuman Baru</h3>
+      <form id="ann-form" class="form-stack">
+        <div class="form-group">
+          <label for="ann-title">Judul Pengumuman</label>
+          <input type="text" id="ann-title" placeholder="Contoh: Jadwal Kerja Bakti" required />
+        </div>
+        <div class="form-group">
+          <label for="ann-content">Isi Pengumuman</label>
+          <textarea id="ann-content" rows="3" placeholder="Tulis informasi untuk warga..." required></textarea>
+        </div>
+        <div>
+          <button type="submit" class="btn btn-primary btn-sm">Terbitkan Pengumuman</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h3 class="mb-1">Daftar Pengumuman</h3>
+      <div id="ann-list"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="../../shared/js/app-core.js"></script>
+  <script src="../js/pengumuman.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Riwayat & Kwitansi — IuranAman</title>
+  <link rel="stylesheet" href="../../shared/css/tema-biru.css" />
+  <link rel="stylesheet" href="../css/riwayat.css" />
+</head>
+
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="beranda.html" class="brand">
+        <span class="brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          </svg>
+        </span>
+        <div>
+          <div class="brand-title">IuranAman</div>
+          <div id="nav-house" class="brand-sub">Portal Warga</div>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="beranda.html" class="nav-link">Beranda</a>
+        <a href="riwayat.html" class="nav-link active">Riwayat</a>
+        <a href="laporan.html" class="nav-link">Laporan</a>
+        <a href="komplain.html" class="nav-link">Komplain</a>
+        <a href="bantuan.html" class="nav-link">Bantuan</a>
+        <button id="btn-logout" class="btn btn-outline-light btn-sm">Keluar</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h2>Riwayat Pembayaran & Kwitansi</h2>
+        <p class="text-muted">Daftar seluruh iuran bulanan yang telah lunas</p>
+      </div>
+    </div>
+
+    <section class="card">
+      <div id="riwayat-list" class="bills-list"></div>
+    </section>
+  </main>
+
+  <div id="modal-receipt" class="modal hidden">
+    <div class="modal-content receipt-box">
+      <div class="receipt-header">
+        <div>
+          <h3>KWITANSI DIGITAL</h3>
+          <div id="rcp-housing" class="text-muted text-sm">Perumahan Griya Asri</div>
+        </div>
+        <span class="badge badge-success">LUNAS</span>
+      </div>
+      <div class="receipt-body">
+        <div class="receipt-row"><span>No. Kwitansi</span><strong id="rcp-no">-</strong></div>
+        <div class="receipt-row"><span>Order ID</span><span id="rcp-order">-</span></div>
+        <div class="receipt-row"><span>Ref. QRIS</span><span id="rcp-ref">-</span></div>
+        <div class="receipt-row"><span>Unit Rumah</span><strong id="rcp-house">-</strong></div>
+        <div class="receipt-row"><span>Nama Warga</span><span id="rcp-name">-</span></div>
+        <div class="receipt-row"><span>Periode</span><span id="rcp-periods">-</span></div>
+        <div class="receipt-row"><span>Tanggal Bayar</span><span id="rcp-date">-</span></div>
+        <div class="receipt-total">
+          <span>Total Dibayar</span>
+          <strong id="rcp-amount">Rp35.000</strong>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button onclick="window.print()" class="btn btn-primary btn-sm">Cetak / Simpan PDF</button>
+        <button onclick="document.getElementById('modal-receipt').classList.add('hidden')"
+          class="btn btn-soft btn-sm">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="../../shared/js/app-core.js"></script>
+  <script src="../js/riwayat.js"></script>
+</body>
+
+</html>

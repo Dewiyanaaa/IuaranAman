@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Komplain Warga (Admin) â€” IuranAman</title>
+  <link rel="stylesheet" href="../../shared/css/tema-biru.css" />
+  <link rel="stylesheet" href="../css/komplain.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="dashboard.html" class="brand">
+        <span class="brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </span>
+        <div>
+          <div class="brand-title">IuranAman Admin</div>
+          <div class="brand-sub">Nurmita Mas 2 dan 3</div>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="tagihan.html" class="nav-link">Tagihan</a>
+        <a href="rumah-warga.html" class="nav-link">Rumah</a>
+        <a href="pengingat.html" class="nav-link">Pengingat</a>
+        <a href="pengeluaran-laporan.html" class="nav-link">Laporan</a>
+        <a href="komplain.html" class="nav-link active">Komplain</a>
+        <a href="pengumuman.html" class="nav-link">Pengumuman</a>
+        <button id="btn-logout" class="btn btn-outline-light btn-sm">Keluar</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h2>Manajemen Komplain Warga</h2>
+        <p class="text-muted">Tindak lanjuti keluhan warga dan perbarui status tiket</p>
+      </div>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+        <select id="cmp-cat-filter" class="input-sm">
+          <option value="ALL">Semua Kategori</option>
+          <option value="Tagihan & Pembayaran">Tagihan &amp; Pembayaran</option>
+          <option value="QRIS & Status Lunas">QRIS &amp; Status Lunas</option>
+          <option value="Keamanan Lingkungan">Keamanan Lingkungan</option>
+          <option value="Jalan & Fasilitas">Jalan &amp; Fasilitas</option>
+          <option value="Data Rumah & Akun">Data Rumah &amp; Akun</option>
+          <option value="Dll">Dll</option>
+        </select>
+        <select id="cmp-filter" class="input-sm">
+          <option value="ALL">Semua Status</option>
+          <option value="Baru">Baru</option>
+          <option value="Diproses">Diproses</option>
+          <option value="Selesai">Selesai</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="admin-complaints-list"></div>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="../../shared/js/app-core.js"></script>
+  <script src="../js/komplain.js"></script>
+</body>
+</html>

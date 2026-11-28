@@ -1,0 +1,68 @@
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+.page-header h2 { color: var(--navy); font-size: 1.35rem; }
+.fee-pill {
+  background: var(--soft-blue);
+  border: 1px solid var(--soft-blue-border);
+  color: var(--navy);
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+}
+
+.qr-card { background: var(--soft-blue); border-color: var(--soft-blue-border); }
+.qr-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 1rem; }
+.countdown-box {
+  background: var(--navy);
+  color: #fff;
+  padding: 0.45rem 0.85rem;
+  border-radius: 8px;
+  text-align: center;
+}
+.countdown-label { display: block; font-size: 0.7rem; color: #cbd5e1; }
+.countdown-time { font-size: 1.1rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.qr-body { display: flex; flex-direction: column; gap: 1.25rem; align-items: center; }
+@media (min-width: 640px) { .qr-body { flex-direction: row; align-items: flex-start; } }
+.qr-image-wrap {
+  background: #fff;
+  padding: 0.75rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  line-height: 0;
+}
+.qr-amount-label { font-size: 0.85rem; color: var(--muted); }
+.qr-amount { font-size: 1.75rem; font-weight: 800; color: var(--navy); margin-bottom: 0.5rem; }
+.sandbox-box {
+  margin-top: 1rem;
+  background: #fff;
+  border: 1px dashed var(--royal);
+  border-radius: 8px;
+  padding: 0.75rem;
+}
+.sandbox-title { font-size: 0.8rem; font-weight: 700; color: var(--royal); margin-bottom: 0.5rem; }
+.sandbox-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+.bills-list { display: flex; flex-direction: column; gap: 0.75rem; }
+.bill-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+}
+.bill-left { display: flex; align-items: center; gap: 0.75rem; }
+.bill-period { font-weight: 700; color: var(--navy); }
+.bill-right { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; justify-content: flex-end; }
+
+.receipt-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px dashed var(--border); padding-bottom: 0.75rem; margin-bottom: 1rem; }
+.receipt-row { display: flex; justify-content: space-between; padding: 0.35rem 0; font-size: 0.88rem; }
+.receipt-total { display: flex; justify-content: space-between; border-top: 2px solid var(--navy); margin-top: 0.75rem; padding-top: 0.75rem; font-size: 1.05rem; color: var(--navy); }

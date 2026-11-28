@@ -1,0 +1,89 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Admin â€” IuranAman</title>
+  <link rel="stylesheet" href="../../shared/css/tema-biru.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="dashboard.html" class="brand">
+        <span class="brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </span>
+        <div>
+          <div class="brand-title">IuranAman Admin</div>
+          <div class="brand-sub">Nurmita Mas 2 dan 3</div>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="dashboard.html" class="nav-link active">Dashboard</a>
+        <a href="tagihan.html" class="nav-link">Tagihan</a>
+        <a href="rumah-warga.html" class="nav-link">Rumah</a>
+        <a href="pengingat.html" class="nav-link">Pengingat</a>
+        <a href="pengeluaran-laporan.html" class="nav-link">Laporan</a>
+        <a href="komplain.html" class="nav-link">Komplain</a>
+        <a href="pengumuman.html" class="nav-link">Pengumuman</a>
+        <button id="btn-notif" class="icon-btn" title="Notifikasi">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span id="notif-badge" class="badge-dot hidden">0</span>
+        </button>
+        <button id="btn-logout" class="btn btn-outline-light btn-sm">Keluar</button>
+      </nav>
+    </div>
+  </header>
+
+  <div id="notif-drawer" class="notif-drawer hidden">
+    <div class="notif-header">
+      <strong>Notifikasi Admin</strong>
+      <button id="btn-read-notifs" class="btn-link">Tandai semua dibaca</button>
+    </div>
+    <div id="notif-list" class="notif-list"></div>
+  </div>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h2>Ringkasan Operasional</h2>
+        <p class="text-muted">Pantau pemasukan terverifikasi, status rumah, dan notifikasi masuk</p>
+      </div>
+      <select id="dash-period" class="input-sm"></select>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Pemasukan Bulan Ini</div>
+        <div id="kpi-income" class="kpi-value text-primary">Rp0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Rumah Lunas</div>
+        <div id="kpi-paid" class="kpi-value text-success">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Belum Bayar / Menunggu QR</div>
+        <div id="kpi-unpaid" class="kpi-value text-danger">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Total Tunggakan</div>
+        <div id="kpi-arrears" class="kpi-value">Rp0</div>
+      </div>
+    </div>
+
+    <section class="card">
+      <div class="card-header">
+        <h3>Notifikasi Pembayaran Otomatis Terbaru</h3>
+        <a href="tagihan.html" class="btn btn-soft btn-sm">Lihat Semua Tagihan</a>
+      </div>
+      <div id="dash-notif-feed"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="../../shared/js/app-core.js"></script>
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>

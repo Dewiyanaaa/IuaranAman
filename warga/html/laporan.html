@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laporan Bulanan — IuranAman</title>
+  <link rel="stylesheet" href="../../shared/css/tema-biru.css" />
+  <link rel="stylesheet" href="../css/laporan.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="beranda.html" class="brand">
+        <span class="brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </span>
+        <div>
+          <div class="brand-title">IuranAman</div>
+          <div id="nav-house" class="brand-sub">Portal Warga</div>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="beranda.html" class="nav-link">Beranda</a>
+        <a href="riwayat.html" class="nav-link">Riwayat</a>
+        <a href="laporan.html" class="nav-link active">Laporan</a>
+        <a href="komplain.html" class="nav-link">Komplain</a>
+        <a href="bantuan.html" class="nav-link">Bantuan</a>
+        <button id="btn-logout" class="btn btn-outline-light btn-sm">Keluar</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h2>Laporan Keuangan Lingkungan</h2>
+        <p class="text-muted">Transparansi pemasukan iuran, pengeluaran, bukti foto, dan saldo kas</p>
+      </div>
+      <select id="filter-period" class="input-sm"></select>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Pemasukan Iuran (Bulan Ini)</div>
+        <div id="lap-income" class="kpi-value text-success">Rp0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Pengeluaran (Bulan Ini)</div>
+        <div id="lap-expense" class="kpi-value text-danger">Rp0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Saldo Kas Keseluruhan</div>
+        <div id="lap-balance" class="kpi-value text-primary">Rp0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Saldo Awal Kas</div>
+        <div id="lap-initial" class="kpi-value">Rp0</div>
+      </div>
+    </div>
+
+    <section class="card">
+      <div class="card-header">
+        <h3>Rincian Pengeluaran & Bukti Foto</h3>
+      </div>
+      <div id="expense-list" class="expense-grid"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h3>Komentar & Tanggapan Warga</h3>
+      </div>
+      <div id="comments-list" class="comments-list mb-1"></div>
+      <form id="comment-form" class="form-stack">
+        <div class="form-group">
+          <label for="comment-text">Tulis Komentar / Pertanyaan</label>
+          <textarea id="comment-text" rows="2" placeholder="Sampaikan tanggapan Anda terkait laporan bulan ini..." required></textarea>
+        </div>
+        <div>
+          <button type="submit" class="btn btn-primary btn-sm">Kirim Komentar</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="../../shared/js/app-core.js"></script>
+  <script src="../js/laporan.js"></script>
+</body>
+</html>

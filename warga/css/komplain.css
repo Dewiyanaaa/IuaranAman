@@ -1,0 +1,22 @@
+.complaints-list { display: flex; flex-direction: column; gap: 0.75rem; }
+.complaint-item {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem;
+  background: #fff;
+}
+.complaint-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.complaint-reply {
+  margin-top: 0.65rem;
+  padding: 0.65rem 0.85rem;
+  background: var(--soft-blue);
+  border-left: 3px solid var(--royal);
+  border-radius: 6px;
+  font-size: 0.86rem;
+}

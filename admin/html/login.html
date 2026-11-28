@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login Admin — IuranAman</title>
+  <link rel="stylesheet" href="../../shared/css/tema-biru.css" />
+  <link rel="stylesheet" href="../css/login.css" />
+</head>
+<body>
+  <main class="login-wrapper">
+    <div class="login-card">
+      <div class="login-header">
+        <div class="login-logo">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h1>Portal Admin / Pengurus</h1>
+        <p>IuranAman — Manajemen Tagihan & Keuangan Perumahan</p>
+      </div>
+
+      <form id="login-form" class="form-stack">
+        <div class="form-group">
+          <label for="login-email">Email atau Username Admin</label>
+          <input type="text" id="login-email" placeholder="admin@nurmitamas23.contoh atau admin.nurmitamas23" required />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Kata Sandi</label>
+          <input type="password" id="login-password" placeholder="Masukkan kata sandi" required />
+        </div>
+        <div id="login-error" class="alert alert-danger hidden"></div>
+        <button type="submit" class="btn btn-primary btn-block">Masuk</button>
+      </form>
+
+      <div class="switch-role">
+        <a href="../../index.html">Kembali ke Beranda Utama</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="../../shared/js/app-core.js"></script>
+  <script src="../js/login.js"></script>
+</body>
+</html>

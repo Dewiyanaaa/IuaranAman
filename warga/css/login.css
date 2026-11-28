@@ -1,0 +1,54 @@
+.login-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: var(--soft-blue);
+}
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem 1.5rem;
+}
+.login-header { text-align: center; margin-bottom: 1.5rem; }
+.login-logo { font-size: 2.5rem; margin-bottom: 0.5rem; }
+.login-header h1 { color: var(--navy); font-size: 1.45rem; }
+.login-header p { color: var(--muted); font-size: 0.875rem; margin-top: 0.25rem; }
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-bottom: 1.15rem;
+}
+.auth-tab {
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+.auth-tab.active {
+  background: var(--soft-blue);
+  color: var(--royal);
+  border-color: var(--soft-blue-border);
+}
+.demo-box {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+.demo-title { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.5rem; text-align: center; }
+.switch-role {
+  margin-top: 1.25rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.switch-role a { color: var(--royal); font-weight: 600; text-decoration: none; }

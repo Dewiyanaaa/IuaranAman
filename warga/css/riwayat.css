@@ -1,0 +1,16 @@
+.bills-list { display: flex; flex-direction: column; gap: 0.75rem; }
+.bill-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+}
+.bill-period { font-weight: 700; color: var(--navy); }
+.bill-right { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; justify-content: flex-end; }
+.receipt-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px dashed var(--border); padding-bottom: 0.75rem; margin-bottom: 1rem; }
+.receipt-row { display: flex; justify-content: space-between; padding: 0.35rem 0; font-size: 0.88rem; }
+.receipt-total { display: flex; justify-content: space-between; border-top: 2px solid var(--navy); margin-top: 0.75rem; padding-top: 0.75rem; font-size: 1.05rem; color: var(--navy); }

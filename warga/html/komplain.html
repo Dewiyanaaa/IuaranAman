@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Komplain Warga — IuranAman</title>
+  <link rel="stylesheet" href="../../shared/css/tema-biru.css" />
+  <link rel="stylesheet" href="../css/komplain.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="beranda.html" class="brand">
+        <span class="brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </span>
+        <div>
+          <div class="brand-title">IuranAman</div>
+          <div id="nav-house" class="brand-sub">Portal Warga</div>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="beranda.html" class="nav-link">Beranda</a>
+        <a href="riwayat.html" class="nav-link">Riwayat</a>
+        <a href="laporan.html" class="nav-link">Laporan</a>
+        <a href="komplain.html" class="nav-link active">Komplain</a>
+        <a href="bantuan.html" class="nav-link">Bantuan</a>
+        <button id="btn-logout" class="btn btn-outline-light btn-sm">Keluar</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h2>Komplain & Masukan Warga</h2>
+        <p class="text-muted">Laporkan kendala tagihan, QRIS, keamanan, atau fasilitas lingkungan</p>
+      </div>
+    </div>
+
+    <section class="card">
+      <h3 class="mb-1">Buat Komplain Baru</h3>
+      <form id="complaint-form" class="form-stack">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="cmp-cat">Kategori</label>
+            <select id="cmp-cat" required>
+              <option value="Tagihan & Pembayaran">Tagihan &amp; Pembayaran</option>
+              <option value="QRIS & Status Lunas">QRIS &amp; Status Lunas</option>
+              <option value="Keamanan Lingkungan">Keamanan Lingkungan</option>
+              <option value="Jalan & Fasilitas">Jalan &amp; Fasilitas</option>
+              <option value="Data Rumah & Akun">Data Rumah &amp; Akun</option>
+              <option value="Dll">Dll</option>
+            </select>
+          </div>
+          <div class="form-group hidden" id="cmp-cat-other-group">
+            <label for="cmp-cat-other">Jenis Keluhan Lainnya</label>
+            <input type="text" id="cmp-cat-other" placeholder="Sebutkan jenis keluhan lainnya..." />
+          </div>
+          <div class="form-group">
+            <label for="cmp-title">Judul Singkat</label>
+            <input type="text" id="cmp-title" placeholder="Contoh: Lampu jalan mati" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="cmp-desc">Detail Keluhan</label>
+          <textarea id="cmp-desc" rows="3" placeholder="Jelaskan kendala secara singkat dan jelas..." required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="cmp-photo">Foto Dokumentasi (Opsional)</label>
+          <input type="file" id="cmp-photo" accept="image/*" />
+        </div>
+        <div>
+          <button type="submit" class="btn btn-primary btn-sm">Kirim Komplain</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h3 class="mb-1">Daftar Komplain Saya</h3>
+      <div id="my-complaints" class="complaints-list"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="../../shared/js/app-core.js"></script>
+  <script src="../js/komplain.js"></script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Rumah & Warga â€” IuranAman</title>
+  <link rel="stylesheet" href="../../shared/css/tema-biru.css" />
+  <link rel="stylesheet" href="../css/rumah-warga.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="dashboard.html" class="brand">
+        <span class="brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </span>
+        <div>
+          <div class="brand-title">IuranAman Admin</div>
+          <div class="brand-sub">Nurmita Mas 2 dan 3</div>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="tagihan.html" class="nav-link">Tagihan</a>
+        <a href="rumah-warga.html" class="nav-link active">Rumah</a>
+        <a href="pengingat.html" class="nav-link">Pengingat</a>
+        <a href="pengeluaran-laporan.html" class="nav-link">Laporan</a>
+        <a href="komplain.html" class="nav-link">Komplain</a>
+        <a href="pengumuman.html" class="nav-link">Pengumuman</a>
+        <button id="btn-logout" class="btn btn-outline-light btn-sm">Keluar</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h2>Master Data Rumah & Warga</h2>
+        <p class="text-muted">Kelola unit rumah, akun warga, email, dan nomor WhatsApp (628...)</p>
+      </div>
+      <button id="btn-open-add" class="btn btn-primary btn-sm">+ Tambah Rumah & Warga</button>
+    </div>
+
+    <section class="card">
+      <div class="card-header">
+        <h3>Permintaan Akun Baru (Menunggu Konfirmasi)</h3>
+      </div>
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Blok / No</th>
+              <th>Nama Warga</th>
+              <th>Username</th>
+              <th>WhatsApp</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="pending-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h3>Daftar Rumah &amp; Akun Warga Aktif</h3>
+      </div>
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Blok / No</th>
+              <th>Kepala Keluarga</th>
+              <th>Email</th>
+              <th>WhatsApp</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="houses-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal-house" class="modal hidden">
+    <div class="modal-content">
+      <h3>Tambah Rumah & Akun Warga</h3>
+      <form id="form-house" class="form-stack mt-1">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="h-block">Blok</label>
+            <input type="text" id="h-block" placeholder="C" required />
+          </div>
+          <div class="form-group">
+            <label for="h-number">Nomor</label>
+            <input type="text" id="h-number" placeholder="01" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="h-name">Nama Kepala Keluarga</label>
+          <input type="text" id="h-name" required />
+        </div>
+        <div class="form-group">
+          <label for="h-phone">No. WhatsApp (awali 628...)</label>
+          <input type="text" id="h-phone" placeholder="6281234567890" required />
+        </div>
+        <div class="form-group">
+          <label for="h-email">Email Login Warga</label>
+          <input type="email" id="h-email" placeholder="warga@warga.id" required />
+        </div>
+        <div class="modal-footer">
+          <button type="button" onclick="document.getElementById('modal-house').classList.add('hidden')" class="btn btn-soft btn-sm">Batal</button>
+          <button type="submit" class="btn btn-primary btn-sm">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modal-delete-warga" class="modal hidden">
+    <div class="modal-content">
+      <h3>Konfirmasi Hapus Akun Warga</h3>
+      <p class="text-sm text-muted mt-1">
+        Akun yang dihapus tidak dapat digunakan lagi untuk login dan tagihan belum lunas akan dibersihkan. Riwayat pembayaran <strong>Lunas</strong> tetap dipertahankan di laporan kas.
+      </p>
+      <div class="alert alert-info mt-1">
+        <div><strong>Nama:</strong> <span id="del-name">-</span></div>
+        <div><strong>Unit Rumah:</strong> <span id="del-house">-</span></div>
+        <div><strong>Username:</strong> <span id="del-username">-</span></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" onclick="document.getElementById('modal-delete-warga').classList.add('hidden')" class="btn btn-soft btn-sm">Batal</button>
+        <button type="button" id="btn-confirm-delete" class="btn btn-outline-danger btn-sm">Ya, Hapus Akun</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="../../shared/js/app-core.js"></script>
+  <script src="../js/rumah-warga.js"></script>
+</body>
+</html>

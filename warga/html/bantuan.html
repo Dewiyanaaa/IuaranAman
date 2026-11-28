@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bantuan & Profil — IuranAman</title>
+  <link rel="stylesheet" href="../../shared/css/tema-biru.css" />
+  <link rel="stylesheet" href="../css/bantuan.css" />
+</head>
+
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="beranda.html" class="brand">
+        <span class="brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          </svg>
+        </span>
+        <div>
+          <div class="brand-title">IuranAman</div>
+          <div id="nav-house" class="brand-sub">Portal Warga</div>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="beranda.html" class="nav-link">Beranda</a>
+        <a href="riwayat.html" class="nav-link">Riwayat</a>
+        <a href="laporan.html" class="nav-link">Laporan</a>
+        <a href="komplain.html" class="nav-link">Komplain</a>
+        <a href="bantuan.html" class="nav-link active">Bantuan</a>
+        <button id="btn-logout" class="btn btn-outline-light btn-sm">Keluar</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h2>Pusat Bantuan & Profil Rumah</h2>
+        <p class="text-muted">Informasi kontak pengurus, pos keamanan, dan data unit rumah Anda</p>
+      </div>
+    </div>
+
+    <div class="help-grid">
+      <section class="card">
+        <h3 class="mb-1">Profil Unit Rumah</h3>
+        <div class="info-row"><span>Nama Kepala Keluarga</span><strong id="prof-name">-</strong></div>
+        <div class="info-row"><span>Unit Rumah</span><strong id="prof-house">-</strong></div>
+        <div class="info-row"><span>Email Akun</span><strong id="prof-email">-</strong></div>
+        <div class="info-row"><span>Perumahan</span><strong id="prof-housing">-</strong></div>
+      </section>
+
+      <section class="card">
+        <h3 class="mb-1">Kontak Pengurus & Keamanan</h3>
+        <div class="info-row"><span>Bendahara / Pak RT</span><strong id="cnt-admin">-</strong></div>
+        <div class="info-row"><span>Pos Keamanan 24 Jam</span><strong id="cnt-sec">-</strong></div>
+        <p class="text-muted text-sm mt-1">
+          Jika mengalami kendala pembayaran QRIS atau membutuhkan bantuan darurat keamanan, silakan hubungi kontak di
+          atas atau kirim tiket di menu <a href="komplain.html">Komplain</a>.
+        </p>
+      </section>
+    </div>
+
+    <section class="card mt-1">
+      <h3 class="mb-1">Ubah Password Akun</h3>
+      <form id="change-pass-form" class="form-stack" style="max-width:440px;">
+        <div class="form-group">
+          <label for="old-pass">Password Lama</label>
+          <input type="password" id="old-pass" required />
+        </div>
+        <div class="form-group">
+          <label for="new-pass">Password Baru (min. 6 karakter)</label>
+          <input type="password" id="new-pass" required />
+        </div>
+        <div class="form-group">
+          <label for="confirm-pass">Konfirmasi Password Baru</label>
+          <input type="password" id="confirm-pass" required />
+        </div>
+        <div id="chg-error" class="alert alert-danger hidden"></div>
+        <div id="chg-success" class="alert alert-info hidden"></div>
+        <div>
+          <button type="submit" class="btn btn-primary btn-sm">Simpan Password Baru</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="../../shared/js/app-core.js"></script>
+  <script src="../js/bantuan.js"></script>
+</body>
+
+</html>

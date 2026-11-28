@@ -1,0 +1,101 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tagihan Bulanan Admin â€” IuranAman</title>
+  <link rel="stylesheet" href="../../shared/css/tema-biru.css" />
+  <link rel="stylesheet" href="../css/tagihan.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="dashboard.html" class="brand">
+        <span class="brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </span>
+        <div>
+          <div class="brand-title">IuranAman Admin</div>
+          <div class="brand-sub">Nurmita Mas 2 dan 3</div>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="tagihan.html" class="nav-link active">Tagihan</a>
+        <a href="rumah-warga.html" class="nav-link">Rumah</a>
+        <a href="pengingat.html" class="nav-link">Pengingat</a>
+        <a href="pengeluaran-laporan.html" class="nav-link">Laporan</a>
+        <a href="komplain.html" class="nav-link">Komplain</a>
+        <a href="pengumuman.html" class="nav-link">Pengumuman</a>
+        <button id="btn-logout" class="btn btn-outline-light btn-sm">Keluar</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h2>Manajemen Tagihan Bulanan</h2>
+        <p class="text-muted">Terbitkan tagihan bulanan (default Rp35.000) dan filter status per periode</p>
+      </div>
+      <button id="btn-open-generate" class="btn btn-primary btn-sm">+ Terbitkan Tagihan Bulanan</button>
+    </div>
+
+    <section class="card">
+      <div class="card-header">
+        <div class="filter-group">
+          <select id="filter-period" class="input-sm"></select>
+          <select id="filter-status" class="input-sm">
+            <option value="ALL">Semua Status</option>
+            <option value="Belum Bayar">Belum Bayar</option>
+            <option value="Menunggu Pembayaran QR">Menunggu Pembayaran QR</option>
+            <option value="Lunas">Lunas</option>
+            <option value="Kedaluwarsa/Batal">Kedaluwarsa/Batal</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Rumah</th>
+              <th>Warga</th>
+              <th>Periode</th>
+              <th>Nominal</th>
+              <th>Status</th>
+              <th>No. Kwitansi</th>
+            </tr>
+          </thead>
+          <tbody id="bills-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal-generate" class="modal hidden">
+    <div class="modal-content">
+      <h3>Terbitkan Tagihan Bulanan</h3>
+      <form id="form-generate" class="form-stack mt-1">
+        <div class="form-group">
+          <label for="gen-period">Periode (YYYY-MM)</label>
+          <input type="month" id="gen-period" required />
+        </div>
+        <div class="form-group">
+          <label for="gen-amount">Nominal Iuran (Rp)</label>
+          <input type="number" id="gen-amount" value="35000" min="1000" required />
+        </div>
+        <div class="modal-footer">
+          <button type="button" onclick="document.getElementById('modal-generate').classList.add('hidden')" class="btn btn-soft btn-sm">Batal</button>
+          <button type="submit" class="btn btn-primary btn-sm">Terbitkan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="../../shared/js/app-core.js"></script>
+  <script src="../js/tagihan.js"></script>
+</body>
+</html>
